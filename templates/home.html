@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CloudQuest Task Manager{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="bi bi-cloud-check text-primary"></i> CloudQuest Task Manager
+                </h1>
+                <p class="lead mb-4">
+                    A powerful, cloud-ready task management application built with Flask and Python.
+                    Organize your tasks efficiently and boost your productivity.
+                </p>
+                <div class="d-flex gap-3">
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-person-plus"></i> Get Started
+                        </a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('tasks.dashboard') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-kanban"></i> Go to Dashboard
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="feature-icons">
+                    <i class="bi bi-cloud bi-10x text-primary"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-shield-lock text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Secure Authentication</h5>
+                    <p class="card-text text-muted">
+                        User registration and login with hashed passwords. Your data is secure with industry-standard security practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-kanban text-success"></i>
+                    </div>
+                    <h5 class="card-title">Task Management</h5>
+                    <p class="card-text text-muted">
+                        Full CRUD operations for tasks. Create, read, update, and delete tasks with ease. Mark tasks as complete.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="bi bi-cloud-upload text-info"></i>
+                    </div>
+                    <h5 class="card-title">AWS Ready</h5>
+                    <p class="card-text text-muted">
+                        Deploy seamlessly to AWS. Includes configurations for EC2, Elastic Beanstalk, and RDS migration.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Boost Your Productivity?</h2>
+        <p class="lead mb-4">Start managing your tasks efficiently today with CloudQuest Task Manager.</p>
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg">
+                <i class="bi bi-rocket-takeoff"></i> Get Started Free
+            </a>
+        {% else %}
+            <a href="{{ url_for('tasks.dashboard') }}" class="btn btn-light btn-lg">
+                <i class="bi bi-kanban"></i> Go to Dashboard
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
